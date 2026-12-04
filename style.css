@@ -1,0 +1,328 @@
+/* ==========================================================
+   Ji Eun Park — personal academic site
+   Plain HTML/CSS, GitHub Pages ready.
+   Colors live in the :root block below; change them there.
+   ========================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #494e52;
+  --heading: #3d4144;
+  --muted: #7a8288;
+  --rule: #e6e8ea;
+  --masthead-border: #eef0f1;
+  --link: #3d97b5;
+  --link-hover: #2a7590;
+  --footer-bg: #f7f8f9;
+  --avatar-ring: #e3e6e8;
+  --avatar-fill: #e9eef1;
+  --tag-bg: #eef5f8;
+  --tag-text: #2f6f86;
+}
+
+[data-theme="dark"] {
+  --bg: #1f242c;
+  --text: #dfe3e6;
+  --heading: #f1f3f5;
+  --muted: #9aa3aa;
+  --rule: #353c46;
+  --masthead-border: #2c323b;
+  --link: #7cc6de;
+  --link-hover: #a5dbec;
+  --footer-bg: #1a1e25;
+  --avatar-ring: #3a414b;
+  --avatar-fill: #2c333c;
+  --tag-bg: #263540;
+  --tag-text: #9fd3e4;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { color: var(--link-hover); }
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  border-bottom: 1px solid var(--masthead-border);
+  background: var(--bg);
+}
+.masthead .wrap {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 62px;
+  flex-wrap: wrap;
+}
+.site-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--heading);
+  text-decoration: none;
+  min-width: 150px;
+}
+.site-title:hover { color: var(--heading); }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.08rem;
+  padding: .2rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: var(--heading); border-bottom-color: var(--rule); }
+.nav a[aria-current="page"] { border-bottom-color: var(--link); }
+
+.theme-toggle {
+  background: none;
+  border: 0;
+  padding: .35rem;
+  cursor: pointer;
+  color: var(--text);
+  display: inline-flex;
+  border-radius: 6px;
+}
+.theme-toggle:hover { background: var(--footer-bg); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: inline; }
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 2.75rem;
+  padding-top: 2.4rem;
+  padding-bottom: 4rem;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar { font-size: .82rem; }
+.avatar {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  padding: 5px;
+  border: 1px solid var(--avatar-ring);
+  margin-bottom: 1rem;
+}
+.avatar .initials,
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+.avatar .initials {
+  background: var(--avatar-fill);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.avatar img {
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  object-fit: cover;
+}
+.author-name {
+  margin: 0 0 .1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+.author-name-ko { color: var(--muted); margin: 0 0 .8rem; font-size: .85rem; }
+.author-bio { margin: 0 0 .9rem; color: var(--muted); line-height: 1.45; }
+.author-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.author-links li {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin: 0 0 .55rem;
+  line-height: 1.35;
+}
+.author-links svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.author-links a { color: var(--text); text-decoration: none; }
+.author-links a:hover { color: var(--link); text-decoration: underline; }
+
+/* ---------- Content ---------- */
+.content {
+  max-width: 600px;
+  font-size: 1.1rem;
+}
+.content h1 {
+  font-size: 1.95rem;
+  line-height: 1.2;
+  color: var(--heading);
+  margin: 0 0 .9rem;
+}
+.content h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--heading);
+  margin: 2.6rem 0 1.1rem;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--rule);
+}
+.content h3 {
+  font-size: 1.08rem;
+  color: var(--heading);
+  margin: 1.8rem 0 .6rem;
+}
+.content p { margin: 0 0 1.2rem; }
+
+.entry { margin: 0 0 1.5rem; }
+.entry .cite { margin: 0; }
+.entry .note {
+  margin: .35rem 0 0;
+  font-size: .93rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  vertical-align: 2px;
+  margin-left: .25rem;
+  white-space: nowrap;
+}
+
+.news { list-style: none; padding: 0; margin: 0; }
+.news li {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: .75rem;
+  margin: 0 0 .8rem;
+  font-size: 1rem;
+}
+.news .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- CV ---------- */
+.cv-actions { margin: 0 0 1.6rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .5rem .95rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+}
+.button:hover { border-color: var(--link); color: var(--link); }
+.button svg { width: 15px; height: 15px; }
+
+.cv-item { margin: 0 0 1.3rem; }
+.cv-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.cv-head .what { font-weight: 600; color: var(--heading); }
+.cv-head .when {
+  color: var(--muted);
+  font-size: .92rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cv-sub { color: var(--muted); font-size: .95rem; margin: .1rem 0 0; }
+.cv-item ul {
+  margin: .4rem 0 0;
+  padding-left: 1.15rem;
+  font-size: .97rem;
+}
+.cv-item li { margin: 0 0 .25rem; }
+.cv-list { padding-left: 1.15rem; margin: 0; font-size: 1rem; }
+.cv-list li { margin: 0 0 .5rem; }
+.cv-list .when { color: var(--muted); }
+.hanging { padding-left: 2rem; text-indent: -2rem; margin: 0 0 1rem; font-size: 1rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--masthead-border);
+  color: var(--muted);
+  font-size: .82rem;
+  padding: 1.6rem 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .wrap { padding: 0 1.15rem; }
+  .masthead .wrap { gap: .3rem 1.4rem; padding-top: .7rem; padding-bottom: .7rem; }
+  .site-title { min-width: 0; width: 100%; }
+  .nav { gap: 1.4rem; }
+  .nav a { font-size: 1rem; }
+  .layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 1.6rem; }
+  .sidebar {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 0 1.1rem;
+    align-items: start;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .avatar { width: 96px; height: 96px; padding: 3px; margin: 0; grid-row: span 4; }
+  .avatar img { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+  .avatar .initials { font-size: 1.6rem; }
+  .content { font-size: 1.02rem; }
+  .content h1 { font-size: 1.65rem; }
+  .news li { grid-template-columns: 1fr; gap: 0; }
+  .cv-head { flex-direction: column; gap: 0; }
+}
+
+@media print {
+  .masthead, .site-footer, .theme-toggle, .cv-actions { display: none; }
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
